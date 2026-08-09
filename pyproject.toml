@@ -9,6 +9,14 @@ description = "Evidence-backed print plan comparison for Bambu Studio projects"
 readme = "README.md"
 license = {text = "MIT"}
 authors = [{name = "aiy365"}]
+keywords = [
+  "3d-printing",
+  "3mf",
+  "bambu-lab-a1",
+  "bambu-studio",
+  "filament-profile",
+  "nozzle-conversion",
+]
 requires-python = ">=3.11"
 dependencies = []
 

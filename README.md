@@ -1,12 +1,19 @@
-# PrintPilot 3MF Converter
+# PrintPilot 3MF Converter — Bambu Lab A1 0.4 → 0.6 mm 喷嘴转换工具
 
 [中文](#中文说明) · [English](#english)
+
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Bambu Lab A1](https://img.shields.io/badge/Bambu%20Lab-A1-00AE42)](https://bambulab.com/)
+[![Agent Plugins 1.0.0](https://img.shields.io/badge/Agent%20Plugins-1.0.0-6B5BFF)](https://github.com/agentplugins/agent-plugins-spec)
+[![MIT License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 > 先判断 0.6 毫米喷嘴是否真的更合适，再生成方案。大喷嘴不是默认答案。
 
 ## 中文说明
 
-PrintPilot 3MF Converter 是一个面向 Bambu Lab A1 的本地智能体技能（Agent Skill）与命令行工具（CLI）。它读取原本为 0.4 毫米喷嘴制作的三维制造格式（3MF）项目，结合用户明确选择的耗材预设（filament profile），生成并真实切片比较三套 0.6 毫米候选方案。
+PrintPilot 3MF Converter 是一个开源的 Bambu Lab A1 0.4 → 0.6 毫米喷嘴转换工具，同时提供本地智能体技能（Agent Skill）与命令行工具（CLI）。它读取 Bambu Studio 三维制造格式（3MF）项目，结合用户明确选择的耗材预设（filament profile），生成三套 0.6 毫米候选方案，并调用 Bambu Studio 真实切片比较。
+
+如果你正在寻找“Bambu A1 0.6 喷嘴参数”“0.4 转 0.6 三维制造格式（3MF）”“Bambu Studio 耗材预设迁移”或“换大喷嘴是否更快”，这个工具会用模型级切片证据回答，而不是只给一组通用参数。
 
 它解决的不是“把墙数从 5 改成 3”这么简单的问题，而是判断：
 
@@ -18,7 +25,15 @@ PrintPilot 3MF Converter 是一个面向 Bambu Lab A1 的本地智能体技能�
 
 最终结论可以是“保持 0.4 毫米”，而不是强行推荐 0.6 毫米。
 
-### 当前能力
+### 典型使用场景（Use cases）
+
+- 把下载到的 Bambu Lab A1 0.4 毫米三维制造格式（3MF）项目转换为 0.6 毫米候选方案。
+- 比较 0.4 与 0.6 毫米喷嘴的真实打印时间、耗材消耗和细节风险。
+- 将五道 0.4 毫米墙按真实毫米厚度迁移到三道或四道 0.6 毫米墙。
+- 检查聚对苯二甲酸乙二醇酯改性材料（PETG）或聚乳酸（PLA）耗材预设是否兼容 A1 0.6 毫米。
+- 诊断大喷嘴因最大体积流量（MVS）或缝隙填充（gap infill）而没有明显提速的原因。
+
+### Bambu Lab A1 0.4 → 0.6 毫米转换能力
 
 - 读取 Bambu Studio 三维制造格式（3MF）项目中的机器、喷嘴、材料和关键工艺设置。
 - 按实际挤出线宽计算墙壳毫米厚度，而不是机械复制墙数。
@@ -29,7 +44,7 @@ PrintPilot 3MF Converter 是一个面向 Bambu Lab A1 的本地智能体技能�
 - 在厂家只有 0.4 毫米预设时，对比兼容的 Bambu 官方 0.6 毫米预设；关键参数安全时采用官方预设，并保留质量差异说明。
 - 输出机器可读的 JavaScript 对象表示法（JSON）报告与人类可读的 Markdown 报告。
 
-### 当前边界
+### 当前支持边界
 
 - 仅支持 Windows、Bambu Studio、Bambu Lab A1、0.4 → 0.6 毫米喷嘴迁移。
 - 目标盘必须是单材料；多盘项目需要逐盘处理。
@@ -115,11 +130,21 @@ printpilot plan "D:\models\part.3mf" `
 
 本项目不会自动启动打印，也不会承诺零件强度。材料状态、机器校准、模型方向、疲劳寿命和实际使用环境仍需用户验证。不要把输出用于人身安全、吊装、医疗或其他失效后可能造成伤害的场景。
 
-## English
+<a id="english"></a>
 
-PrintPilot 3MF Converter is a local Agent Skill and CLI for Bambu Lab A1 projects. It inspects a Bambu Studio 3MF prepared for a 0.4 mm nozzle, binds an explicitly selected filament profile, generates three 0.6 mm candidates, slices all candidates with the installed Bambu Studio, and compares them against the original 0.4 mm baseline.
+## Bambu Lab A1 3MF Nozzle Converter — English
+
+PrintPilot 3MF Converter is an open-source Windows tool, Agent Skill, and Python CLI for converting Bambu Lab A1 projects from a 0.4 mm to a 0.6 mm nozzle. It inspects a Bambu Studio 3MF, binds an explicitly selected filament profile, generates three 0.6 mm candidates, slices them with the installed Bambu Studio, and compares them against the original 0.4 mm baseline.
 
 The tool does not assume that a larger nozzle is faster. It evaluates physical shell thickness, top/bottom thickness, volumetric-flow limits, gap-infill growth, print time, material use, and detail risk. Keeping the 0.4 mm nozzle is a valid formal recommendation.
+
+### Use cases
+
+- Convert a downloaded Bambu Lab A1 0.4 mm 3MF into validated 0.6 mm candidates.
+- Compare actual 0.4 vs 0.6 mm nozzle print time and material use.
+- Preserve physical wall and top/bottom thickness instead of copying wall or layer counts.
+- Validate PLA and PETG filament-profile compatibility for the A1 0.6 mm nozzle.
+- Explain why volumetric-flow limits or gap infill can cancel the expected speed gain.
 
 ### Features
 
@@ -157,6 +182,8 @@ The repository follows [Agent Plugins Specification 1.0.0](https://github.com/ag
 ### Safety
 
 Generated plans are engineering candidates, not guarantees or certifications. Validate material condition, calibration, orientation, dimensions, fatigue behavior, and the real operating environment before use.
+
+PrintPilot is an independent open-source project and is not affiliated with or endorsed by Bambu Lab.
 
 ## License
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "3MF 喷嘴适配与转换"
+  short_description: "先判断是否值得换0.6，再生成并验证三套可比较候选方案"
+  default_prompt: "使用 $convert-3mf-to-06 判断这个 A1 0.4 毫米 3MF 是否值得换 0.6；若值得再比较三套方案。"

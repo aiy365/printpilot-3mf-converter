@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "printpilot-3mf-converter",
+  "version": "0.1.0",
+  "description": "将 Bambu Lab A1 的 0.4 mm 三维制造格式（3MF）项目迁移为三套经过真实切片验证的 0.6 mm 候选方案。 / Evidence-backed 0.4-to-0.6 mm 3MF conversion for Bambu Lab A1.",
+  "author": {
+    "name": "aiy365",
+    "url": "https://github.com/aiy365"
+  },
+  "homepage": "https://github.com/aiy365/printpilot-3mf-converter#readme",
+  "repository": "https://github.com/aiy365/printpilot-3mf-converter",
+  "license": "MIT",
+  "keywords": [
+    "3d-printing",
+    "3mf",
+    "agent-plugin",
+    "agent-skill",
+    "bambu-studio",
+    "bambu-lab-a1",
+    "slicing"
+  ]
+}

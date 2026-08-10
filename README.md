@@ -3,11 +3,15 @@
 [中文](#中文说明) · [English](#english)
 
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![CI](https://github.com/aiy365/printpilot-3mf-converter/actions/workflows/ci.yml/badge.svg)](https://github.com/aiy365/printpilot-3mf-converter/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/aiy365/printpilot-3mf-converter?display_name=tag)](https://github.com/aiy365/printpilot-3mf-converter/releases/latest)
 [![Bambu Lab A1](https://img.shields.io/badge/Bambu%20Lab-A1-00AE42)](https://bambulab.com/)
 [![Agent Plugins 1.0.0](https://img.shields.io/badge/Agent%20Plugins-1.0.0-6B5BFF)](https://github.com/agentplugins/agent-plugins-spec)
 [![MIT License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 > 先判断 0.6 毫米喷嘴是否真的更合适，再生成方案。大喷嘴不是默认答案。
+
+[下载最新版本](https://github.com/aiy365/printpilot-3mf-converter/releases/latest) · [变更记录](CHANGELOG.md) · [反馈问题](https://github.com/aiy365/printpilot-3mf-converter/issues/new)
 
 ## 中文说明
 
@@ -59,10 +63,23 @@ PrintPilot 3MF Converter 是一个开源的 Bambu Lab A1 0.4 → 0.6 毫米喷�
 - Bambu Lab A1 的 0.4 毫米三维制造格式（3MF）源项目
 - 明确选择且兼容 A1 0.6 毫米的耗材预设
 
+#### 从正式版本安装
+
+命令行用户可直接安装首个正式版本的 Python 轮子包（wheel）：
+
+```powershell
+python -m pip install https://github.com/aiy365/printpilot-3mf-converter/releases/latest/download/printpilot-0.1.0-py3-none-any.whl
+printpilot --help
+```
+
+智能体用户可从 [Releases](https://github.com/aiy365/printpilot-3mf-converter/releases/latest) 下载 `printpilot-agent-plugin-v0.1.0.zip`，按所用智能体客户端的本地插件方式导入。智能体插件规范只定义可移植包结构，不规定统一安装命令。
+
+#### 从源码安装
+
 ```powershell
 git clone https://github.com/aiy365/printpilot-3mf-converter.git
 cd printpilot-3mf-converter
-py -m pip install -e .
+python -m pip install -e .
 ```
 
 如果 Bambu Studio 安装在其他位置，可传入 `--bambu-home`，或设置环境变量 `BAMBU_STUDIO_HOME`。
@@ -116,6 +133,10 @@ printpilot plan "D:\models\part.3mf" `
 
 每次运行会创建独立的 `runs/<运行编号>/` 目录，不会覆盖源文件。报告会给出“保持 0.4 毫米”“可以换 0.6 毫米”或“仅为强度换 0.6 毫米”的明确结论。
 
+### 反馈与可复现信息
+
+如需报告问题，请在 [GitHub Issues](https://github.com/aiy365/printpilot-3mf-converter/issues/new) 中附上版本号、完整命令、错误信息及生成的 Markdown/JSON 报告。仅在确认不含私有模型、账号或本地敏感路径后上传 3MF 与耗材预设。
+
 ### 智能体插件规范
 
 仓库遵循[智能体插件规范（Agent Plugins Specification）1.0.0](https://github.com/agentplugins/agent-plugins-spec)：
@@ -167,10 +188,21 @@ This project does not modify CAD geometry, perform FEA, certify load capacity, o
 
 ### Install
 
+Install the versioned wheel from the latest release:
+
+```powershell
+python -m pip install https://github.com/aiy365/printpilot-3mf-converter/releases/latest/download/printpilot-0.1.0-py3-none-any.whl
+printpilot --help
+```
+
+Agent users can download `printpilot-agent-plugin-v0.1.0.zip` from the [latest release](https://github.com/aiy365/printpilot-3mf-converter/releases/latest) and import it using their client's local-plugin workflow.
+
+For an editable source installation:
+
 ```powershell
 git clone https://github.com/aiy365/printpilot-3mf-converter.git
 cd printpilot-3mf-converter
-py -m pip install -e .
+python -m pip install -e .
 ```
 
 See the Chinese section above for complete command examples. Run `printpilot --help` for all options.
@@ -184,6 +216,10 @@ The repository follows [Agent Plugins Specification 1.0.0](https://github.com/ag
 Generated plans are engineering candidates, not guarantees or certifications. Validate material condition, calibration, orientation, dimensions, fatigue behavior, and the real operating environment before use.
 
 PrintPilot is an independent open-source project and is not affiliated with or endorsed by Bambu Lab.
+
+### Feedback
+
+Open a [GitHub issue](https://github.com/aiy365/printpilot-3mf-converter/issues/new) with the version, exact command, error output, and generated Markdown/JSON report. Do not upload proprietary 3MF files, account data, or sensitive local paths.
 
 ## License
 

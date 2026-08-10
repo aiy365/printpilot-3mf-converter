@@ -7,7 +7,7 @@ name = "printpilot"
 version = "0.1.0"
 description = "Evidence-backed print plan comparison for Bambu Studio projects"
 readme = "README.md"
-license = {text = "MIT"}
+license = "MIT"
 authors = [{name = "aiy365"}]
 keywords = [
   "3d-printing",
@@ -24,6 +24,7 @@ dependencies = []
 Homepage = "https://github.com/aiy365/printpilot-3mf-converter"
 Repository = "https://github.com/aiy365/printpilot-3mf-converter"
 Issues = "https://github.com/aiy365/printpilot-3mf-converter/issues"
+Changelog = "https://github.com/aiy365/printpilot-3mf-converter/blob/main/CHANGELOG.md"
 
 [project.scripts]
 printpilot = "printpilot.cli:main"

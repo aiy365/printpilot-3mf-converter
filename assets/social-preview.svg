@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
+  <title id="title">PrintPilot 3MF Converter</title>
+  <desc id="desc">Bambu Lab A1 0.4 to 0.6 millimeter nozzle conversion with real slicing evidence.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#08111f"/>
+      <stop offset="0.55" stop-color="#10243a"/>
+      <stop offset="1" stop-color="#0b1727"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00ae42"/>
+      <stop offset="1" stop-color="#49e882"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#8bb2d2" stroke-width="1" opacity="0.08"/>
+    </pattern>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="640" rx="28" fill="url(#background)"/>
+  <rect width="1280" height="640" rx="28" fill="url(#grid)"/>
+  <circle cx="1100" cy="90" r="260" fill="#00ae42" opacity="0.07"/>
+  <circle cx="1180" cy="570" r="210" fill="#4aa8ff" opacity="0.06"/>
+
+  <g font-family="Segoe UI, Microsoft YaHei, Noto Sans SC, sans-serif">
+    <text x="76" y="126" fill="#ffffff" font-size="68" font-weight="750" letter-spacing="-1">PrintPilot</text>
+    <text x="80" y="176" fill="#8fb1ca" font-size="28" font-weight="600" letter-spacing="5">3MF CONVERTER</text>
+
+    <rect x="78" y="224" width="468" height="112" rx="22" fill="#07101c" stroke="#2e4b62" stroke-width="2"/>
+    <text x="112" y="298" fill="#ffffff" font-size="54" font-weight="700">0.4 mm</text>
+    <text x="320" y="298" fill="#49e882" font-size="58" font-weight="700">→</text>
+    <text x="382" y="298" fill="#ffffff" font-size="54" font-weight="700">0.6 mm</text>
+
+    <text x="80" y="394" fill="#dcebf5" font-size="30" font-weight="600">Bambu Lab A1 · Bambu Studio</text>
+    <text x="80" y="447" fill="#8fb1ca" font-size="27">真实墙厚迁移 · 三套方案 · 实际切片比较</text>
+
+    <rect x="80" y="500" width="126" height="44" rx="22" fill="url(#accent)"/>
+    <text x="143" y="530" text-anchor="middle" fill="#04130a" font-size="22" font-weight="800">v0.1.0</text>
+    <text x="228" y="529" fill="#8fb1ca" font-size="22">Evidence before parameters</text>
+  </g>
+
+  <g transform="translate(770 132)">
+    <circle cx="208" cy="188" r="186" fill="#0b1a2a" stroke="#26445b" stroke-width="2"/>
+    <circle cx="208" cy="188" r="146" fill="none" stroke="#00ae42" stroke-width="2" stroke-dasharray="5 12" opacity="0.65"/>
+    <path d="M112 88 H304 L278 188 H138 Z" fill="#dcebf5" opacity="0.94"/>
+    <path d="M138 188 H278 L248 246 H168 Z" fill="#90a9bb"/>
+    <path d="M184 246 H232 L220 296 H196 Z" fill="#ffffff"/>
+    <path d="M208 300 V350" stroke="#49e882" stroke-width="12" stroke-linecap="round" filter="url(#glow)"/>
+    <path d="M148 376 H268" stroke="#49e882" stroke-width="16" stroke-linecap="round"/>
+    <path d="M118 408 H298" stroke="#00ae42" stroke-width="16" stroke-linecap="round" opacity="0.8"/>
+    <path d="M88 440 H328" stroke="#217b48" stroke-width="16" stroke-linecap="round" opacity="0.72"/>
+    <circle cx="208" cy="188" r="18" fill="#10243a"/>
+  </g>
+</svg>
